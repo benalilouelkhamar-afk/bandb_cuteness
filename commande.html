@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma commande — B &amp; B Cuteness</title>
+<meta name="description" content="Finalisez votre commande B & B Cuteness sur WhatsApp.">
+<meta property="og:title" content="Ma commande — B &amp; B Cuteness">
+<meta property="og:description" content="Finalisez votre commande B & B Cuteness sur WhatsApp.">
+<meta property="og:image" content="img/satin-chocolat.jpg">
+<meta name="theme-color" content="#2a1418">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="open no-curtain">
+<header class="nav" id="nav">
+  <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  <a href="index.html" class="nav__logo"><span class="mono">B<i>&amp;</i>B</span><span class="script">Cuteness</span></a>
+  <nav class="nav__links" id="navLinks"><a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="tailles.html">Guide des tailles</a><a href="livraison.html">Livraison & échange</a><a href="apropos.html">À propos</a><a href="contact.html">Contact</a></nav>
+  <button class="nav__bag" id="bagBtn" aria-label="Ma pochette">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <span class="nav__count" id="bagCount">0</span>
+  </button>
+</header>
+<main>
+<section class="phero">
+  <div class="phero__text">
+    <nav class="crumbs"><a href="index.html">Accueil</a><span>/</span>Ma commande</nav>
+    <h1 class="reveal">Ma <span class="script">pochette</span></h1>
+    <p class="reveal">Vérifiez vos pièces, ajoutez vos coordonnées, et envoyez la commande sur WhatsApp.</p>
+  </div>
+</section>
+
+<section class="checkout">
+  <div class="checkout__items" id="coItems"></div>
+  <form class="checkout__form" id="coForm">
+    <h3>Livraison</h3>
+    <input name="nom" placeholder="Nom complet" required>
+    <input name="tel" placeholder="Téléphone" type="tel" required>
+    <input name="ville" placeholder="Ville" required>
+    <input name="adresse" placeholder="Adresse complète" required>
+    <textarea name="note" rows="3" placeholder="Remarque (optionnel)"></textarea>
+    <div class="co-sum"><div><span>Sous-total</span><b id="coSub">0 Dh</b></div><div><span>Livraison</span><b>Confirmée sur WhatsApp</b></div></div>
+    <button class="btn btn--wine btn--full" type="submit">Envoyer ma commande sur WhatsApp</button>
+    <p class="note">⚠️ Lingerie ni échangeable ni remboursable : vérifiez bien vos tailles.</p>
+  </form>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer__brand"><span class="mono">B<i>&amp;</i>B</span><span class="script">Cuteness</span><p>Pyjamas &amp; Lingerie · Qualité ❤️<br>Livraison dans tout le Maroc 🇲🇦</p></div>
+  <div class="footer__cols">
+    <div><h5>Boutique</h5><a href="boutique.html?cat=nuisettes">Nuisettes</a><a href="boutique.html?cat=peignoirs">Nuisette &amp; peignoir</a><a href="boutique.html?cat=satin">Satin de soie</a><a href="boutique.html?cat=pyjamas">Pyjamas</a></div>
+    <div><h5>Aide</h5><a href="tailles.html">Guide des tailles</a><a href="livraison.html">Livraison &amp; échange</a><a href="commande.html">Ma commande</a><a href="contact.html">Contact</a></div>
+    <div><h5>La maison</h5><a href="apropos.html">À propos</a><a href="https://www.instagram.com/bandb_cuteness/" target="_blank" rel="noopener">Instagram</a><a class="js-wa" data-msg="Salam B&amp;B Cuteness 💕">WhatsApp</a></div>
+  </div>
+  <p class="footer__copy">© <span id="year"></span> B &amp; B Cuteness — Maroc</p>
+</footer>
+
+<a class="wa-float js-wa" data-msg="Salam B&amp;B Cuteness 💕" aria-label="WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.3.2-1.5-.3-.2-.6-.3z"/></svg></a>
+
+<aside class="bag" id="bag" aria-hidden="true">
+  <div class="bag__veil" data-bagclose></div>
+  <div class="bag__panel">
+    <div class="bag__head"><h3>Ma <span class="script">pochette</span></h3><button data-bagclose aria-label="Fermer">✕</button></div>
+    <div class="bag__items" id="bagItems"></div>
+    <div class="bag__foot">
+      <div class="bag__total"><span>Total</span><b id="bagTotal">0 Dh</b></div>
+      <p class="note">Frais de livraison confirmés sur WhatsApp.</p>
+      <a href="commande.html" class="btn btn--wine btn--full">Finaliser ma commande</a>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
