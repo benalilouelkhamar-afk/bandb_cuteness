@@ -2,7 +2,8 @@
   const { products, categories, sizes, whatsapp } = window.BB;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const img = n => `img/${n}.jpg`;
+  const img = n => `img/${n}.webp`;
+  const thumb = n => `img/t/${n}.webp`;
   const money = p => (p == null ? null : `${p} Dh`);
   const isLingerie = p => p.cat !== "pyjamas";
   const catLabel = id => (categories.find(c => c.id === id) || {}).label || "";
@@ -12,10 +13,7 @@
   const openWA = msg => window.open(waLink(msg), "_blank", "noopener");
 
   // ---------- Intro (accueil uniquement) ----------
-  if ($("#curtain")) {
-    addEventListener("load", () => setTimeout(() => document.body.classList.add("open"), 250));
-    setTimeout(() => document.body.classList.add("open"), 3000);
-  }
+  if ($("#curtain")) requestAnimationFrame(() => setTimeout(() => document.body.classList.add("open"), 120));
 
   // ---------- Nav ----------
   const nav = $("#nav");
@@ -46,10 +44,13 @@
   // ---------- Parallax hero ----------
   const stage = $(".hero__stage");
   if (stage && matchMedia("(pointer:fine)").matches) {
+    const layers = $$("[data-depth]", stage); let mx = 0, my = 0, raf = 0, visible = true;
+    new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(stage);
     addEventListener("mousemove", e => {
-      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      $$("[data-depth]", stage).forEach(el => { const d = +el.dataset.depth; el.style.transform = `translate(${x * d}px, ${y * d}px)`; });
-    });
+      if (!visible) return;
+      mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; layers.forEach(el => { const d = +el.dataset.depth; el.style.transform = `translate3d(${mx * d}px, ${my * d}px, 0)`; }); });
+    }, { passive: true });
   }
 
   // ---------- Cards ----------
@@ -57,8 +58,8 @@
     <a class="card" href="produit.html?id=${p.id}" style="animation-delay:${i * 60}ms">
       <div class="card__img">
         ${p.tag ? `<span class="card__tag">${p.tag}</span>` : ""}
-        <img src="${img(p.img[0])}" alt="${p.name} ${p.color}" loading="lazy">
-        ${p.img[1] ? `<img src="${img(p.img[1])}" alt="" loading="lazy">` : ""}
+        <img src="${img(p.img[0])}" alt="${p.name} ${p.color}" loading="lazy" decoding="async">
+        ${p.img[1] ? `<img src="${img(p.img[1])}" alt="" loading="lazy" decoding="async">` : ""}
         <span class="card__quick">Voir la pièce</span>
       </div>
       <div class="card__meta">
@@ -98,7 +99,7 @@
     document.title = `${cur.name} — ${cur.color} · B & B Cuteness`;
     $("#pImg").src = img(cur.img[0]); $("#pImg").alt = `${cur.name} ${cur.color}`;
     if (cur.tag) { $("#pTag").hidden = false; $("#pTag").textContent = cur.tag; }
-    $("#pThumbs").innerHTML = cur.img.map((n, i) => `<img src="${img(n)}" data-n="${n}" class="${i ? "" : "on"}" alt="">`).join("");
+    $("#pThumbs").innerHTML = cur.img.map((n, i) => `<img src="${thumb(n)}" data-n="${n}" class="${i ? "" : "on"}" alt="">`).join("");
     $("#pCatLink").textContent = catLabel(cur.cat); $("#pCatLink").href = `boutique.html?cat=${cur.cat}`;
     $("#pFabric").textContent = cur.fabric;
     $("#pName").textContent = cur.name;
@@ -138,7 +139,7 @@
 
   // ---------- Insta strip ----------
   if ($("#instaRow")) {
-    const strip = products.map(p => `<img src="${img(p.img[0])}" alt="" loading="lazy">`).join("");
+    const strip = products.map(p => `<img src="${thumb(p.img[0])}" alt="" loading="lazy" decoding="async" width="220" height="290">`).join("");
     $("#instaRow").innerHTML = strip + strip;
   }
 
@@ -157,7 +158,7 @@
   }
   const lineHTML = (l, edit) => `
     <div class="line-item">
-      <a href="produit.html?id=${l.p.id}"><img src="${img(l.p.img[0])}" alt=""></a>
+      <a href="produit.html?id=${l.p.id}"><img src="${thumb(l.p.img[0])}" alt="" loading="lazy"></a>
       <div><h5>${l.p.name}</h5><small>${l.p.color} · Taille ${l.size}</small>
         ${edit ? `<div class="qty qty--sm"><button data-q="-1" data-i="${l.i}">−</button><span>${l.qty}</span><button data-q="1" data-i="${l.i}">+</button></div>` : `<small>Quantité : ${l.qty}</small>`}
         <button class="rm" data-i="${l.i}">Retirer</button></div>
